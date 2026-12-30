@@ -45,8 +45,9 @@ DANISTORE/
    rangée « Le look complet » ; compteur 01/03 et barre de progression.
    Sans mouvement autorisé, les trois temps restent empilés et lisibles.
 3. **Le portant** : les 9 pièces suspendues à des cintres sur une barre,
-   à faire défiler au glisser, à la molette ou au tactile, avec balancement
-   des cintres proportionnel à la vitesse.
+   en story-scroll épinglé — le défilement vertical fait défiler tous les
+   cintres horizontalement, avec balancement proportionnel à la vitesse et
+   barre de progression (repli glisser/molette en mouvement réduit).
 4. **Lookbook** : story-scroll horizontal épinglé (ScrollTrigger) piloté par
    le défilement vertical, sur mobile comme sur bureau, avec parallaxe
    interne des photos, légendes animées par panneau, compteur 01/03 et barre

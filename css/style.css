@@ -608,7 +608,7 @@ button { cursor: pointer; }
 }
 
 .campaign__title {
-  font-size: clamp(3rem, 10vw, 8rem);
+  font-size: clamp(2.4rem, min(10vw, 13vh), 8rem);
   font-weight: 800;
   letter-spacing: -0.01em;
   line-height: 0.92;
@@ -617,7 +617,7 @@ button { cursor: pointer; }
   text-shadow: 0 4px 30px rgba(0, 0, 0, 0.45);
 }
 
-.campaign__title--sm { font-size: clamp(2.4rem, 7vw, 5.5rem); }
+.campaign__title--sm { font-size: clamp(2.2rem, min(7vw, 10vh), 5rem); }
 
 .c-line {
   display: block;
@@ -639,7 +639,7 @@ button { cursor: pointer; }
 
 .campaign__titlebox--dark .campaign__title {
   color: var(--ink);
-  text-shadow: none;
+  text-shadow: 0 2px 18px rgba(244, 241, 236, 0.55);
 }
 
 .campaign__sub {
@@ -653,21 +653,47 @@ button { cursor: pointer; }
 .campaign__beat--triptych { min-height: 82svh; }
 .campaign__panels {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1.25fr 1fr;
+  grid-template-rows: 1fr 1fr;
   height: 82svh;
   min-height: 520px;
 }
-.c-panel { overflow: hidden; background: var(--surface-deep); }
-.c-panel img { width: 100%; height: 100%; object-fit: cover; }
+.c-panel--left { grid-column: 1; grid-row: 1 / span 2; }
+.c-panel--mid { grid-column: 2; grid-row: 1; }
+.c-panel--right { grid-column: 2; grid-row: 2; }
+
+/* Pas de voile plein écran : il lavait les photos. Le texte vit dans un
+   panneau noir net, les images restent pleinement visibles. */
+.campaign__beat--triptych::after {
+  display: none;
+}
+
+.campaign__titlebox.campaign__titlebox--dark {
+  top: auto;
+  bottom: 4.2rem;
+  left: var(--gutter);
+  translate: 0 0;
+  width: min(560px, calc(100% - 2 * var(--gutter)));
+  padding: 0;
+  background: transparent;
+  text-align: left;
+}
+.campaign__titlebox--dark .campaign__sub {
+  margin-left: 0;
+  color: #4d4b45;
+}
+.c-panel { overflow: hidden; background: #fdfcf9; }
+/* Images entières visibles : aucun rognage des photos du triptyque. */
+.c-panel img { width: 100%; height: 100%; object-fit: contain; }
 .c-panel--mid {
   display: grid;
   background: var(--surface-deep);
   place-items: center;
 }
 .c-panel--mid img {
-  width: 88%;
+  width: 94%;
   height: auto;
-  max-height: 72%;
+  max-height: 86%;
   object-fit: contain;
 }
 
@@ -712,7 +738,7 @@ button { cursor: pointer; }
   will-change: transform;
 }
 .c-product__name { font-weight: 700; }
-.c-product__price { color: #9a978f; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.c-product__price { color: #c9c6be; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
 
 .campaign__progress,
 .campaign__counter { display: none; }
@@ -730,12 +756,15 @@ button { cursor: pointer; }
 }
 .campaign.is-story .campaign__beat--hero { background: var(--ink); }
 .campaign.is-story .campaign__panels { height: 100%; min-height: 0; }
+.campaign.is-story .campaign__beat--triptych { padding-top: var(--header-h); }
 .campaign.is-story .campaign__beat--row {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-block: 0;
+  padding-block: calc(var(--header-h) + 1rem) 3.5rem;
 }
+.campaign.is-story .c-product__media { aspect-ratio: 1 / 1; }
+.campaign.is-story .campaign__title--row { margin-bottom: clamp(1.2rem, 3vh, 2.2rem); }
 .campaign.is-story .campaign__progress {
   position: absolute;
   left: 50%;
@@ -790,10 +819,48 @@ button { cursor: pointer; }
   .campaign__center-media { width: min(340px, 74vw); height: 78%; }
   .campaign__title { font-size: clamp(2.5rem, 14vw, 4rem); }
   .campaign__titlebox--dark {
-    padding: 1.3rem 1rem;
-    border-radius: var(--r-md);
-    background: rgba(244, 241, 236, 0.88);
+    padding: 1.15rem 1.05rem;
+    background: rgba(20, 20, 18, 0.96);
   }
+  .campaign__title--sm { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+
+  /* Mobile en story-scroll : photos en haut, panneau texte en bas, rien ne se recouvre. */
+  .campaign.is-story .campaign__beat--triptych {
+    display: flex;
+    flex-direction: column;
+  }
+  .campaign.is-story .campaign__panels {
+    flex: none;
+    height: 60%;
+    min-height: 0;
+  }
+  .campaign.is-story .campaign__titlebox.campaign__titlebox--dark {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    translate: 0 0;
+    padding: 1.4rem var(--gutter) 1.6rem;
+    background: var(--cream);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    border-radius: 0;
+  }
+  .campaign__titlebox.campaign__titlebox--dark {
+    bottom: 3.4rem;
+    width: calc(100% - 2 * var(--gutter));
+  }
+  .campaign__panels {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1.3fr 1fr;
+  }
+  .c-panel--left { grid-column: 1 / -1; grid-row: 1; }
+  .c-panel--left img { object-position: 50% 18%; }
+  .c-panel--mid { grid-column: 1; grid-row: 2; }
+  .c-panel--right { grid-column: 2; grid-row: 2; }
 }
 
 /* ---------- Le portant : habits suspendus à défiler ---------- */
@@ -903,6 +970,41 @@ button { cursor: pointer; }
   transform: scaleX(0);
   transform-origin: left center;
 }
+
+/* Mode story-scroll du rail : la section est épinglée et le défilement
+   vertical fait défiler tous les cintres horizontalement. */
+.railshop.is-story {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100svh;
+  padding-block: 0;
+  padding-top: var(--header-h);
+}
+.railshop.is-story .railshop__head { margin-bottom: 1.4rem; }
+.railshop.is-story .railshop__viewport {
+  overflow: hidden;
+  cursor: default;
+}
+.railshop.is-story .railshop__track { will-change: transform; }
+.railshop.is-story .rail-item { opacity: 0.8; transition: opacity 300ms var(--ease-out); }
+.railshop.is-story .rail-item.is-active { opacity: 1; }
+/* Flou léger sur les images non centrées uniquement (nom et prix restent nets). */
+.railshop.is-story .rail-item__media {
+  filter: blur(1.2px);
+  transition: transform 350ms var(--ease-out), background-color var(--d-fast) var(--ease-out), box-shadow var(--d-fast) var(--ease-out), filter 300ms var(--ease-out);
+}
+.railshop.is-story .rail-item.is-active .rail-item__media {
+  background: #fff;
+  box-shadow: var(--e2);
+  filter: blur(0);
+  transform: scale(1.05);
+}
+@media (hover: hover) and (pointer: fine) {
+  .railshop.is-story .rail-item:hover { opacity: 1; }
+  .railshop.is-story .rail-item:hover .rail-item__media { filter: blur(0); }
+}
+.railshop.is-story .railshop__progresswrap { margin-top: 1.4rem; }
 
 @media (hover: hover) and (pointer: fine) {
   .rail-item:hover .rail-item__media { background: #fff; box-shadow: var(--e2); }

@@ -393,7 +393,14 @@
       if (fill) fill.style.transform = 'scaleX(' + Math.min(1, Math.max(0, ratio)).toFixed(4) + ')';
     }
 
+    function isStory() {
+      var s = viewport.closest('.railshop');
+      return !!(s && s.classList.contains('is-story'));
+    }
+
     function onScroll() {
+      /* En mode story-scroll, c'est GSAP qui pilote progression et balancement. */
+      if (isStory()) return;
       updateProgress();
       if (!swayTos.length) return;
       var velocity = viewport.scrollLeft - lastLeft;
@@ -410,6 +417,7 @@
 
     /* Glisser pour faire défiler le rail. */
     viewport.addEventListener('pointerdown', function (e) {
+      if (isStory()) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       dragging = true;
       moved = 0;
@@ -443,6 +451,7 @@
 
     /* Molette verticale convertie en défilement du rail, sauf aux extrémités. */
     viewport.addEventListener('wheel', function (e) {
+      if (isStory()) return;
       var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       if (!delta) return;
       var max = maxScroll();

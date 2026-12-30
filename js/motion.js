@@ -330,6 +330,71 @@
     });
   }
 
+  /* ---------- Le portant : story-scroll vertical → horizontal épinglé ----------
+     Le défilement vertical fait défiler tous les cintres ; ils se balancent
+     selon la vitesse puis se stabilisent. Repli natif si mouvement réduit. */
+  function setupRailStory() {
+    var section = $('#portant');
+    var track = $('#rail-track');
+    var viewport = $('#rail-viewport');
+    var fill = $('#rail-progress-fill');
+    if (!section || !track || !viewport || reduce || !ScrollTrigger) return;
+
+    var mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', function () {
+      section.classList.add('is-story');
+      var items = $$('.rail-item', track);
+      gsap.set(items, { transformOrigin: '50% 11px' });
+      var swayTos = items.map(function (item, i) {
+        return gsap.quickTo(item, 'rotation', { duration: 0.55 + i * 0.03, ease: 'power3.out' });
+      });
+      var settle = null;
+
+      var getAmount = function () {
+        return Math.max(0, track.scrollWidth - viewport.clientWidth);
+      };
+
+      var tween = gsap.to(track, {
+        x: function () { return -getAmount(); },
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          /* Distance de défilement majorée : chaque pièce a le temps de passer au centre. */
+          end: function () { return '+=' + getAmount() * 1.8; },
+          pin: true,
+          scrub: 0.35,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: function (self) {
+            if (fill) fill.style.transform = 'scaleX(' + self.progress.toFixed(4) + ')';
+            var activeIndex = Math.round(self.progress * (items.length - 1));
+            items.forEach(function (item, i) {
+              item.classList.toggle('is-active', i === activeIndex);
+            });
+            var target = gsap.utils.clamp(-6, 6, -self.getVelocity() / 350);
+            swayTos.forEach(function (to) { to(target); });
+            if (settle) settle.kill();
+            settle = gsap.delayedCall(0.16, function () {
+              swayTos.forEach(function (to) { to(0); });
+            });
+          }
+        }
+      });
+
+      return function () {
+        section.classList.remove('is-story');
+        if (settle) settle.kill();
+        tween.scrollTrigger && tween.scrollTrigger.kill();
+        tween.kill();
+        gsap.set(track, { x: 0 });
+        gsap.set(items, { clearProps: 'transform' });
+        items.forEach(function (item) { item.classList.remove('is-active'); });
+        if (fill) fill.style.transform = 'scaleX(0)';
+      };
+    });
+  }
+
   /* ---------- Lookbook : story-scroll horizontal épinglé ----------
      Le défilement vertical pilote la traversée des panneaux, sur mobile
      comme sur bureau. Repli en scroll horizontal natif si mouvement réduit. */
@@ -470,6 +535,7 @@
     setupHeroParallax();
     setupMagnetic();
     setupCampaign();
+    setupRailStory();
     setupReveals();
     setupLookbook();
     if (ScrollTrigger) {
