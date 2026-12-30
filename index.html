@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Cache-Control" content="no-cache">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1ec">
+
+  <title>Danny Store | Vêtements, streetwear et pièces intemporelles</title>
+  <meta name="description" content="Danny Store : vestes, hoodies, t-shirts, jeans et accessoires aux lignes nettes. Découvrez la collection, choisissez votre taille et composez votre panier.">
+  <meta name="author" content="Danny Store">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Danny Store">
+  <meta property="og:title" content="Danny Store | L’allure, en édition limitée">
+  <meta property="og:description" content="Vestes, hoodies, jeans et accessoires aux lignes nettes. Nouvelle collection Automne 2026.">
+  <meta property="og:image" content="assets/images/lookbook/look-01.jpg.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Danny Store | L’allure, en édition limitée">
+  <meta name="twitter:description" content="Vestes, hoodies, jeans et accessoires aux lignes nettes. Nouvelle collection Automne 2026.">
+  <meta name="twitter:image" content="assets/images/lookbook/look-01.jpg.webp">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23131311'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='26' font-weight='700' fill='%23f4f1ec'%3ED%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/images/hero/veste-moto.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>document.documentElement.classList.add('js', 'is-loading');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ClothingStore",
+    "name": "Danny Store",
+    "description": "Boutique de vêtements : vestes, hoodies, t-shirts, jeans et accessoires aux lignes nettes.",
+    "currenciesAccepted": "XOF",
+    "paymentAccepted": "Cash"
+  }
+  </script>
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <div class="site-loader" id="site-loader" role="status" aria-live="polite" aria-label="Chargement du site Danny Store">
+    <div class="site-loader__inner">
+      <p class="site-loader__brand">DANNY<span>STORE</span></p>
+      <div class="site-loader__bar" aria-hidden="true"><span></span></div>
+      <p class="site-loader__caption">Collection Automne 2026</p>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="Danny Store, retour en haut">
+        <span class="brand__mark" aria-hidden="true">D</span>
+        <span class="brand__name">DANNY<em>STORE</em></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a class="nav-link" href="#collection">Collection</a>
+        <a class="nav-link" href="#lookbook">Lookbook</a>
+        <a class="nav-link" href="#studio">Le studio</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="cart-trigger" type="button" data-open-cart aria-haspopup="dialog" aria-controls="cart-drawer" aria-label="Ouvrir le panier">
+          <svg class="icon" aria-hidden="true"><use href="#icon-bag"></use></svg>
+          <span class="cart-trigger__label">Panier</span>
+          <span class="cart-count" data-cart-count hidden>0</span>
+        </button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Ouvrir le menu de navigation">
+          <span aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <nav class="container mobile-nav__inner" aria-label="Navigation mobile">
+        <a class="mobile-nav__link" href="#collection">Collection <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+        <a class="mobile-nav__link" href="#lookbook">Lookbook <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+        <a class="mobile-nav__link" href="#studio">Le studio <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <noscript>
+    <div class="noscript container">
+      <strong>Activez JavaScript pour composer votre panier.</strong>
+      La collection reste consultable ci-dessous.
+    </div>
+  </noscript>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <canvas id="hero-canvas" class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__word" aria-hidden="true"><span id="hero-word">DANNY</span></div>
+
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="hero__eyebrow" data-hero-fade>Collection Automne 2026, nouvelle édition</p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero-line"><span class="hero-line__inner">L’allure,</span></span>
+            <span class="hero-line"><span class="hero-line__inner">en édition</span></span>
+            <span class="hero-line"><span class="hero-line__inner">limitée.</span></span>
+          </h1>
+          <p class="hero__lead" data-hero-fade>Des lignes nettes, des matières franches, aucune fioriture. Neuf pièces pensées pour durer, à porter tous les jours.</p>
+          <div class="hero__actions" data-hero-fade>
+            <a class="btn btn--dark btn--lg is-magnetic" href="#collection">
+              Découvrir la collection
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+            </a>
+            <a class="btn btn--ghost btn--lg is-magnetic" href="#lookbook">
+              Voir le lookbook
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+            </a>
+          </div>
+          <ul class="hero__meta" data-hero-fade>
+            <li>Livraison soignée</li>
+            <li>Retours sous 14 jours</li>
+            <li>Paiement à la confirmation</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" id="hero-visual" role="group" aria-label="Veste moto en cuir noir, pièce phare de la collection">
+          <div class="hero__shadow" data-depth="6" aria-hidden="true"></div>
+          <div class="hero__garment-wrap" data-depth="20">
+            <img class="hero__garment" src="assets/images/hero/veste-moto.webp" width="1400" height="697" alt="Veste moto en cuir noir" fetchpriority="high" decoding="async">
+          </div>
+          <div class="hero__tag" data-depth="34">
+            <span>Veste Moto en cuir</span>
+            <strong>45 000 FCFA</strong>
+            <a href="#collection" aria-label="Voir la Veste Moto dans la collection"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAMPAGNE : story-scroll épinglé en trois temps -->
+    <section class="campaign" id="campagne" aria-labelledby="campaign-title">
+      <div class="campaign__stage">
+        <div class="campaign__beat campaign__beat--hero">
+          <div class="campaign__center-media">
+            <img src="assets/images/lookbook/look-01.jpg.webp" width="1100" height="1650" alt="Modèle en hoodie noir dans la rue" loading="lazy" decoding="async">
+          </div>
+          <div class="campaign__tile campaign__tile--tl" aria-hidden="true"><img src="assets/images/products/hoodie-moutarde.webp" width="512" height="512" alt="" loading="lazy" decoding="async"></div>
+          <div class="campaign__tile campaign__tile--tr" aria-hidden="true"><img src="assets/images/products/casquette-marine.webp" width="900" height="636" alt="" loading="lazy" decoding="async"></div>
+          <div class="campaign__tile campaign__tile--bl" aria-hidden="true"><img src="assets/images/products/jean-delave.webp" width="678" height="1045" alt="" loading="lazy" decoding="async"></div>
+          <div class="campaign__tile campaign__tile--br" aria-hidden="true"><img src="assets/images/products/tshirt-ocean.webp" width="873" height="1024" alt="" loading="lazy" decoding="async"></div>
+
+          <div class="campaign__titlebox campaign__titlebox--center">
+            <h2 class="campaign__title" id="campaign-title">
+              <span class="c-line"><span class="c-line__inner">CASSE</span></span>
+              <span class="c-line"><span class="c-line__inner">LES CODES</span></span>
+            </h2>
+            <a class="btn btn--light campaign__cta1" href="#collection">Découvrir la collection</a>
+          </div>
+        </div>
+
+        <div class="campaign__beat campaign__beat--triptych">
+          <div class="campaign__panels" aria-hidden="true">
+            <div class="c-panel"><img src="assets/images/lookbook/look-02.jpg.webp" width="1100" height="1375" alt="" loading="lazy" decoding="async"></div>
+            <div class="c-panel c-panel--mid"><img src="assets/images/hero/veste-moto.webp" width="1400" height="697" alt="" loading="lazy" decoding="async"></div>
+            <div class="c-panel"><img src="assets/images/lookbook/editorial.jpg.webp" width="1100" height="1467" alt="" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="campaign__titlebox campaign__titlebox--center campaign__titlebox--dark">
+            <h3 class="campaign__title campaign__title--sm">
+              <span class="c-line"><span class="c-line__inner">Conçue pour</span></span>
+              <span class="c-line"><span class="c-line__inner">le froid</span></span>
+            </h3>
+            <p class="campaign__sub">Denim épais, maille lourde et cuir pleine fleur, pensés pour porter en couches.</p>
+            <a class="btn btn--dark campaign__cta2" href="#collection">Voir les vestes</a>
+          </div>
+        </div>
+
+        <div class="campaign__beat campaign__beat--row">
+          <h3 class="campaign__title campaign__title--row">
+            <span class="c-line"><span class="c-line__inner">Le look</span></span>
+            <span class="c-line"><span class="c-line__inner">complet</span></span>
+          </h3>
+          <div class="campaign__products">
+            <a class="c-product" href="#collection">
+              <span class="c-product__media"><img src="assets/images/products/hoodie-moutarde.webp" width="512" height="512" alt="Hoodie Moutarde" loading="lazy" decoding="async"></span>
+              <span class="c-product__name">Hoodie Moutarde</span>
+              <span class="c-product__price">22 000 FCFA</span>
+            </a>
+            <a class="c-product" href="#collection">
+              <span class="c-product__media"><img src="assets/images/products/jean-delave.webp" width="678" height="1045" alt="Jean Délavé" loading="lazy" decoding="async"></span>
+              <span class="c-product__name">Jean Délavé</span>
+              <span class="c-product__price">24 000 FCFA</span>
+            </a>
+            <a class="c-product" href="#collection">
+              <span class="c-product__media"><img src="assets/images/products/tshirt-ocean.webp" width="873" height="1024" alt="T-shirt Océan" loading="lazy" decoding="async"></span>
+              <span class="c-product__name">T-shirt Océan</span>
+              <span class="c-product__price">12 000 FCFA</span>
+            </a>
+            <a class="c-product" href="#collection">
+              <span class="c-product__media"><img src="assets/images/products/casquette-marine.webp" width="900" height="636" alt="Casquette Marine" loading="lazy" decoding="async"></span>
+              <span class="c-product__name">Casquette Marine</span>
+              <span class="c-product__price">9 000 FCFA</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="campaign__progress" aria-hidden="true"><span data-campaign-fill></span></div>
+      <p class="campaign__counter" aria-hidden="true"><span data-campaign-current>01</span> / 03</p>
+    </section>
+
+    <!-- LE PORTANT : habits suspendus, à faire défiler -->
+    <section class="railshop" id="portant" aria-labelledby="rail-title">
+      <div class="container railshop__head" data-reveal>
+        <div>
+          <p class="eyebrow">Le portant</p>
+          <h2 id="rail-title">Sur le rail, à défiler.</h2>
+        </div>
+        <p class="railshop__hint">Glissez ou faites défiler pour explorer les pièces.</p>
+      </div>
+
+      <div class="railshop__viewport" id="rail-viewport" tabindex="0" aria-label="Vêtements suspendus sur un rail : faites défiler horizontalement pour les explorer">
+        <div class="railshop__track" id="rail-track">
+          <div class="railshop__bar" aria-hidden="true"></div>
+
+          <a class="rail-item" href="#collection">
+            <span class="rail-item__hanger" aria-hidden="true"><svg><use href="#icon-hanger"></use></svg></span>
+            <span class="rail-item__media"><img src="assets/images/hero/veste-moto.webp" width="900" height="900" alt="Veste Moto en cuir" loading="lazy" decoding="async"></span>
+            <span class="rail-item__name">Veste Moto en cuir</span>
+            <span class="rail-item__price">45 000 FCFA</span>
+          </a>
+
+          <a class="rail-item" href="#collection">
+            <span class="rail-item__hanger" aria-hidden="true"><svg><use href="#icon-hanger"></use></svg></span>
+            <span class="rail-item__media"><img src="assets/images/products/hoodie-moutarde.webp" width="800" height="1000" alt="Hoodie Moutarde" loading="lazy" decoding="async"></span>
+            <span class="rail-item__name">Hoodie Moutarde</span>
+            <span class="rail-item__price">22 000 FCFA</span>
+          </a>
+
+          <a class="rail-item" href="#collection">
+            <span class="rail-item__hanger" aria-hidden="true"><svg><use href="#icon-hanger"></use></svg></span>
+            <span class="rail-item__media"><img src="assets/images/products/jean-delave.webp" width="800" height="1000" alt="Jean Délavé" loading="lazy" decoding="async"></span>
+            <span class="rail-item__name">Jean Délavé</span>
+            <span class="rail-item__price">24 000 FCFA</span>
+          </a>
+
+          <a class="rail-item" href="#collection">
+            <span class="rail-item__hanger" aria-hidden="true"><svg><use href="#icon-hanger"></use></svg></span>
+            <span class="rail-item__media"><img src="assets/images/products/tshirt-ocean.webp" width="800" height="1000" alt="T-shirt Océan" loading="lazy" decoding="async"></span>
+            <span class="rail-item__name">T-shirt Océan</span>
+            <span class="rail-item__price">12 000 FCFA</span>
+          </a>
+
+          <a class="rail-item" href="#collection">
+            <span class="rail-item__hanger" aria-hidden="true"><svg><use href="#icon-hanger"></use></svg></span>
+            <span class="rail-item__media"><img src="assets/images/products/pull-col-v.webp" width="800" height="1000" alt="Pull Col V" loading="lazy" decoding="async"></span>
+            <span class="rail-item__name">Pull Col V</span>
+            <span class="rail-item__price">20 000 FCFA</span>
+          </a>
+
+          <a class="rail-item" href="#collection">
+            <span class="rail-item__hanger" aria-hidden="true"><svg><use href="#icon-hanger"></use></svg></span>
+            <span class="rail-item__media"><img src="assets/images/products/jean-straight.webp" width="800" height="1000" alt="Jean Straight" loading="lazy" decoding="async"></span>
+            <span class="rail-item__name">Jean Straight</span>
+            <span class="rail-item__price">26 000 FCFA</span>
+          </a>
+
+          <a class="rail-item" href="#collection">
+            <span class="rail-item__hanger" aria-hidden="true"><svg><use href="#icon-hanger"></use></svg></span>
+            <span class="rail-item__media"><img src="assets/images/products/sweat-gris.webp" width="800" height="1000" alt="Sweat Col Rond" loading="lazy" decoding="async"></span>
+            <span class="rail-item__name">Sweat Col Rond</span>
+            <span class="rail-item__price">18 000 FCFA</span>
+          </a>
+
+          <a class="rail-item" href="#collection">
+            <span class="rail-item__hanger" aria-hidden="true"><svg><use href="#icon-hanger"></use></svg></span>
+            <span class="rail-item__media"><img src="assets/images/products/costume.webp" width="800" height="1000" alt="Costume Structuré" loading="lazy" decoding="async"></span>
+            <span class="rail-item__name">Costume Structuré</span>
+            <span class="rail-item__price">58 000 FCFA</span>
+          </a>
+
+          <a class="rail-item" href="#collection">
+            <span class="rail-item__hanger" aria-hidden="true"><svg><use href="#icon-hanger"></use></svg></span>
+            <span class="rail-item__media"><img src="assets/images/products/casquette-marine.webp" width="800" height="1000" alt="Casquette Marine" loading="lazy" decoding="async"></span>
+            <span class="rail-item__name">Casquette Marine</span>
+            <span class="rail-item__price">9 000 FCFA</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="container railshop__progresswrap">
+        <div class="railshop__progress" aria-hidden="true"><span id="rail-progress-fill"></span></div>
+      </div>
+    </section>
+
+    <!-- LOOKBOOK HORIZONTAL -->
+    <section class="lookbook" id="lookbook" aria-labelledby="lookbook-title">
+      <div class="lookbook__viewport" id="lookbook-viewport">
+        <div class="lookbook__track" id="lookbook-track">
+          <article class="look-panel look-panel--intro">
+            <p class="look-panel__eyebrow">Lookbook</p>
+            <h2 id="lookbook-title">Porté,<br>photographié.</h2>
+            <p>Les pièces de la collection, mises en situation. Continuez le défilement pour avancer dans la série.</p>
+            <p class="look-panel__count"><span data-look-current>01</span> / 03</p>
+          </article>
+
+          <figure class="look-panel look-photo">
+            <div class="look-photo__media">
+              <img src="assets/images/lookbook/look-01.jpg.webp" width="1100" height="1650" alt="Modèle en hoodie noir dans la rue" loading="lazy" decoding="async">
+            </div>
+            <figcaption><span>01</span> Hoodie noir, rue principale</figcaption>
+          </figure>
+
+          <figure class="look-panel look-photo">
+            <div class="look-photo__media">
+              <img src="assets/images/lookbook/look-02.jpg.webp" width="1100" height="1375" alt="Modèle en hoodie crème en studio" loading="lazy" decoding="async">
+            </div>
+            <figcaption><span>02</span> Ensemble crème, studio</figcaption>
+          </figure>
+
+          <figure class="look-panel look-photo">
+            <div class="look-photo__media">
+              <img src="assets/images/lookbook/look-03.jpg.webp" width="1100" height="1100" alt="Deux modèles en hoodies en studio" loading="lazy" decoding="async">
+            </div>
+            <figcaption><span>03</span> Duo en hoodies, studio</figcaption>
+          </figure>
+
+          <article class="look-panel look-panel--end">
+            <h3>À vous<br>de porter.</h3>
+            <a class="btn btn--dark btn--lg is-magnetic" href="#collection">
+              Voir les 9 pièces
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+      <div class="lookbook__progress" aria-hidden="true"><span id="lookbook-progress-fill"></span></div>
+    </section>
+
+    <!-- COLLECTION -->
+    <section class="section collection" id="collection" aria-labelledby="collection-title">
+      <div class="container">
+        <div class="collection-head">
+          <div data-reveal>
+            <h2 id="collection-title">La collection</h2>
+            <p class="collection-head__lead">Neuf pièces, quatre familles. Choisissez la taille, ajoutez au panier.</p>
+          </div>
+          <p class="collection-count" data-reveal><span id="collection-count">9</span> pièces</p>
+        </div>
+
+        <div class="collection-filters" id="collection-filters" role="group" aria-label="Filtrer la collection par famille" data-reveal></div>
+
+        <div class="product-grid" id="product-grid"></div>
+        <p class="visually-hidden" id="collection-status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ÉDITORIAL / STUDIO -->
+    <section class="section editorial" id="studio" aria-labelledby="studio-title">
+      <div class="container editorial__grid">
+        <figure class="editorial__media" data-reveal>
+          <div class="editorial__media-inner" id="editorial-media-inner">
+            <img src="assets/images/lookbook/editorial.jpg.webp" width="1100" height="1467" alt="Modèle en hoodie noir sur fond blanc, studio Danny Store" loading="lazy" decoding="async">
+          </div>
+          <figcaption>Studio Danny Store, Automne 2026</figcaption>
+        </figure>
+
+        <div class="editorial__copy">
+          <p class="eyebrow" data-reveal>Le studio</p>
+          <h2 id="studio-title" data-reveal>Moins de bruit.<br>Plus de matière.</h2>
+          <p data-reveal>Chaque pièce commence par une toile : un coton lourd, un denim 13 onces, un cuir pleine fleur. La coupe suit, nette, sans volume gratuit. Puis seulement viennent les détails qui servent.</p>
+          <ul class="editorial__values">
+            <li data-reveal><span>Matières</span><p>Coton peigné, denim selvedge, cuir pleine fleur.</p></li>
+            <li data-reveal><span>Coupe</span><p>Droite, épaules nettes, longueurs justes.</p></li>
+            <li data-reveal><span>Finitions</span><p>Coutures renforcées, boutonnerie métal, doublures sobres.</p></li>
+          </ul>
+          <a class="link-arrow" href="#collection" data-reveal>Composer votre sélection <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" aria-labelledby="services-title">
+      <div class="container">
+        <h2 class="visually-hidden" id="services-title">Services Danny Store</h2>
+        <ul class="services__list">
+          <li data-reveal><h3>Livraison soignée</h3><p>Chaque commande part dans un emballage rigide, suivie jusqu’à votre porte.</p></li>
+          <li data-reveal><h3>Retours 14 jours</h3><p>La taille ne convient pas ? Échange ou remboursement sous 14 jours, sans frais de retour.</p></li>
+          <li data-reveal><h3>Paiement à la confirmation</h3><p>Vous réglez uniquement après confirmation de votre commande, en toute tranquillité.</p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <p class="footer__wordmark" aria-hidden="true">DANNY STORE</p>
+          <p class="footer__tagline">Des pièces nettes, pour tous les jours.</p>
+        </div>
+
+        <form class="newsletter" id="newsletter-form" novalidate>
+          <label for="newsletter-email">Recevoir les nouveautés</label>
+          <div class="newsletter__row">
+            <input type="email" id="newsletter-email" name="email" autocomplete="email" placeholder="votre@email.com" required>
+            <button class="btn btn--dark btn--sm" type="submit">S’inscrire</button>
+          </div>
+          <p class="newsletter__status" id="newsletter-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <nav class="footer__nav" aria-label="Navigation de pied de page">
+          <h2>Boutique</h2>
+          <a href="#collection">Collection</a>
+          <a href="#lookbook">Lookbook</a>
+          <a href="#studio">Le studio</a>
+          <a href="#top">Retour en haut</a>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© <span id="year">2026</span> Danny Store.</p>
+        <p>Photos d’illustration libres de droits (Pexels, pngimg). Pièces et prix fictifs, démonstration.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+    <span id="toast-message"></span>
+  </div>
+  <p class="visually-hidden" id="cart-status" aria-live="polite"></p>
+
+  <dialog class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title">
+    <div class="cart-drawer__shell">
+      <header class="cart-drawer__head">
+        <h2 id="cart-title">Votre sélection <span class="cart-drawer__count" data-cart-count>0</span></h2>
+        <button class="icon-btn" type="button" data-close-cart aria-label="Fermer le panier">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </header>
+
+      <div class="cart-drawer__body">
+        <div class="cart-empty" id="cart-empty">
+          <span class="cart-empty__icon" aria-hidden="true"><svg class="icon"><use href="#icon-bag"></use></svg></span>
+          <h3>Votre sélection est vide</h3>
+          <p>Parcourez la collection et ajoutez vos pièces avec la taille choisie.</p>
+          <a class="btn btn--dark btn--sm" href="#collection" data-close-cart>Voir la collection</a>
+        </div>
+
+        <div id="cart-filled" hidden>
+          <ul class="cart-items" id="cart-items"></ul>
+        </div>
+      </div>
+
+      <footer class="cart-drawer__foot" id="cart-footer" hidden>
+        <div class="cart-line">
+          <span>Sous-total</span>
+          <strong data-cart-subtotal>0 FCFA</strong>
+        </div>
+        <p class="cart-footnote">Livraison calculée à la confirmation de la commande.</p>
+        <button class="btn btn--dark btn--block" type="button" id="checkout-btn">Commander</button>
+        <p class="cart-payment">Paiement à la confirmation. Retours sous 14 jours.</p>
+      </footer>
+    </div>
+  </dialog>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="icon-bag" viewBox="0 0 24 24">
+        <path d="M5.5 8.5h13l1 12h-15l1-12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M9 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+        <path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M8.5 6H18v9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-minus" viewBox="0 0 24 24">
+        <path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12 4.2 4.2L19 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-hanger" viewBox="0 0 48 40">
+        <path d="M24 6v3M24 9c0-3 4.6-2.6 4.6.2 0 1.9-2 2.5-3.4 3.3-.7.4-1.2 1-1.2 1.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M24 14.4 5 32h38L24 14.4Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <script>
+    /* Sécurité : si le chargeur ne démarre pas, on déverrouille le site. */
+    window.setTimeout(function () {
+      var root = document.documentElement;
+      var loader = document.getElementById('site-loader');
+      if (!root.classList.contains('is-loading')) return;
+      root.classList.remove('is-loading');
+      root.classList.add('is-ready');
+      if (loader) {
+        loader.classList.add('is-done');
+        window.setTimeout(function () { loader.hidden = true; }, 450);
+      }
+    }, 1800);
+  </script>
+  <script src="js/loader.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script type="module" src="js/three-hero.js"></script>
+</body>
+</html>
